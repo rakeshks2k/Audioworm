@@ -6,5 +6,5 @@ pysbd==0.3.4
 soundfile==0.14.0
 numpy==2.5.5
 mutagen==1.48.1
-ctranslate2==4.9.2
+ctranslate2==4.9.4
 sentencepiece==0.2.3
