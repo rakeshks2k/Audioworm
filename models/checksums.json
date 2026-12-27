@@ -1,0 +1,70 @@
+{
+  "nllb200/config.json": {
+    "sha256": "0c2f6fa2057c7264d052fb4a62ba3476eeae70487acddfa8e779a53a00cbf44c",
+    "size_bytes": 159
+  },
+  "nllb200/model.bin": {
+    "sha256": "ed1beaf75134de7505315a5223162f56acff397eff6b50638a500d3936fe707b",
+    "size_bytes": 622595991
+  },
+  "nllb200/sentencepiece.bpe.model": {
+    "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+    "size_bytes": 4852054
+  },
+  "nllb200/shared_vocabulary.txt": {
+    "sha256": "a132a83330f45514c2476eb81d1d69b3c41762264d16ce0a7ea982e5d6c728e5",
+    "size_bytes": 2568098
+  },
+  "zonos3/backbone-ptq.gguf": {
+    "sha256": "66fceb6d73a8c30bde80249e4112bb308380ab7f3384fa11c8e4048115e4ceec",
+    "size_bytes": 663150624
+  },
+  "zonos3/steer.gguf": {
+    "sha256": "6e8e3f86e89a09801ce083b9286f43263ec696acfaff72e25aca537aa9efa90c",
+    "size_bytes": 204960
+  },
+  "zonos3/voices/English/Cillian_en-Irish_M_1.embedding.npy": {
+    "sha256": "f3125fae2f679fb5c8128d308ddd02986fd7d914975d17cc6dadf9eb130b1061",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Imogen_en-British_F_1.embedding.npy": {
+    "sha256": "683424b91faeade48c8a92e05e1c3679366abbba443ef62eccba8dc40de48e9e",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Jett_en-energetic_M_1.embedding.npy": {
+    "sha256": "624b749d220dac7fdcda479b1964cb8f7de58c838c1357f2f0161dac06e34f48",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Morgana_en-witch_F_1.embedding.npy": {
+    "sha256": "a817387697c43138639aa1e52a9e42d9f3a629655e0faea5ac8565eb8e57c091",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Rupert_en-British_M_1.embedding.npy": {
+    "sha256": "0c68e699376dbafdc1ab0fadc133f48e7df9cb33b3a7b80b05f42c5c0aad8fa7",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Sakura_en-anime_F_1.embedding.npy": {
+    "sha256": "daf3e82d2e6f2ce2fe90c73473a312a721295ae7f85763f99c87ee2f861063a9",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Savannah_en-American_F_1.embedding.npy": {
+    "sha256": "dd81587e66f96fb62da47ef13d5d867de464ca386a83f01b4403cdd19629ca6c",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Thaddeus_en-announcervoice_M_1.embedding.npy": {
+    "sha256": "fc8e21356730988aa20da70123991404345e0bdbfe3afe31e6371d8d93095461",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Willow_en-asrm_F_1.embedding.npy": {
+    "sha256": "6ebb84309f21f1dcbe6371e2355dc98f8ee3d0aee5850c305d06a73fe0a7c222",
+    "size_bytes": 896
+  },
+  "zonos3/voices/English/Wyatt_en-American_M_1.embedding.npy": {
+    "sha256": "b39d377b653ebaca6bbd4ecd13c382fe16d81f0cfae27217d9b626e5589a0511",
+    "size_bytes": 896
+  },
+  "zonos3/zac-keep2.gguf": {
+    "sha256": "834e5b70b88294afc3c702a478487e0664dcc6b574c16fc6167d72444aabeafd",
+    "size_bytes": 452325440
+  }
+}

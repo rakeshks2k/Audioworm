@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement or new capability for Audioworm
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Explain the use case clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Remember Audioworm stays 100% offline with zero telemetry or runtime downloads.
+    validations:
+      required: true

@@ -1,0 +1,78 @@
+Audioworm Third-Party Licenses and Notices
+==========================================
+
+Audioworm itself is licensed under the GNU General Public License v3.0 or later
+(GPL-3.0-or-later). See LICENSE and LICENSES/GPL-3.0.txt for the full text.
+
+Note on Model Weights:
+  The optional offline translation model (models/nllb200, NLLB-200-Distilled-600M)
+  is licensed SEPARATELY under Creative Commons Attribution-NonCommercial 4.0
+  (CC-BY-NC-4.0). It is restricted to non-commercial use and is not covered by
+  Audioworm's GPL-3.0-or-later source license.
+
+Audioworm bundles the following open-source software, binaries, icons, and models
+for offline use. Copyleft and package-shipped license texts are included in the
+LICENSES/ directory; standard permissive licenses (MIT, ISC, Apache-2.0) are linked
+below alongside their upstream source repositories.
+
+1. ZONOS3-Mini Model, GGML Runtime, and Native Worker (bin/zonos3-worker.exe)
+   License: MIT License
+   Copyright (c) 2026 Zyphra, Inc.
+   Copyright (c) 2023-2026 The ggml authors
+   Source: https://github.com/Zyphra/ZONOS3-Mini
+           https://huggingface.co/Zyphra/ZONOS3-Mini
+
+2. PySide6 / Shiboken6 / Qt 6 (6.12.1, dynamically linked)
+   License: GNU Lesser General Public License v3.0 (LGPL-3.0-only) OR GPL-3.0-only
+   Full texts: LICENSES/LGPL-3.0.txt and LICENSES/GPL-3.0.txt
+   Source: https://code.qt.io/cgit/pyside/pyside-setup.git/
+           https://download.qt.io/official_releases/qt/
+   Relinking notice: Audioworm is packaged in PyInstaller one-folder (--onedir)
+   mode so the Qt/PySide6/Shiboken6 shared libraries remain replaceable on disk
+   inside _internal/PySide6/ and _internal/shiboken6/. Build instructions and
+   audioworm.spec are provided in the Audioworm source repository.
+
+3. Offline Translation Model — NLLB-200-Distilled-600M (models/nllb200)
+   License: Creative Commons Attribution-NonCommercial 4.0 International
+            (CC-BY-NC-4.0) — NON-COMMERCIAL USE ONLY
+   Full text: LICENSES/CC-BY-NC-4.0.txt
+   Attribution: Meta AI (NLLB Team et al., "No Language Left Behind", 2022)
+   Model card & limitations:
+     https://huggingface.co/facebook/nllb-200-distilled-600M
+   Converted CTranslate2 INT8 weights:
+     https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8
+   Intended-use note: Research-grade machine translation bounded to 512 tokens
+   per chunk; not intended for medical, legal, safety-critical, or commercial use.
+
+4. Lucide Icons (assets/icons/*.svg)
+   License: ISC License
+   Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part
+   of Feather (MIT). All other copyright (c) for Lucide are held by Lucide
+   Contributors 2022.
+   Source: https://lucide.dev/
+
+5. Bundled Python Libraries & Native Runtime Dependencies
+   - mutagen (1.48.1): GPL-2.0-or-later — see LICENSES/GPL-2.0.txt
+   - pypdf (7.3.1): BSD-3-Clause — see LICENSES/pypdf-7.3.1.LICENSE.txt
+   - pypdfium2 (5.15.2) / PDFium: Apache-2.0 / BSD-3-Clause
+     Source: https://github.com/pypdfium2-team/pypdfium2
+             https://pdfium.googlesource.com/pdfium/
+   - Pillow (13.0.0): MIT-CMU — see LICENSES/pillow-13.0.0.LICENSE.txt
+   - pysbd (0.3.4): MIT — see LICENSES/pysbd-0.3.4.LICENSE.txt
+   - soundfile (0.14.0): BSD-3-Clause — see LICENSES/soundfile-0.14.0.LICENSE.txt
+     Bundled libsndfile: LGPL-2.1-or-later — see LICENSES/libsndfile-LGPL-2.1.txt
+   - numpy (2.5.5): BSD-3-Clause (and bundled components) — see LICENSES/numpy-2.5.5.LICENSE.txt
+   - ctranslate2 (4.9.2): MIT — https://github.com/OpenNMT/CTranslate2
+     (Includes Intel OpenMP runtime libiomp5md.dll; redistributable under Intel
+     Redistributables terms.)
+   - sentencepiece (0.2.3): Apache-2.0 — https://github.com/google/sentencepiece
+     (Includes Microsoft Visual C++ OpenMP runtime vcomp140-*.dll via delvewheel;
+     redistributable under Microsoft VC++ Redistributable terms.)
+   - PyYAML (6.0.4): MIT — see LICENSES/pyyaml-6.0.4.LICENSE.txt
+   - cffi (2.1.1): MIT-0 — see LICENSES/cffi-2.1.1.LICENSE.txt
+   - pycparser (3.12): BSD-3-Clause — see LICENSES/pycparser-3.12.LICENSE.txt
+   - typing-extensions (4.16.0): PSF-2.0 — see LICENSES/typing_extensions-4.16.0.LICENSE.txt
+
+6. Bundled First-Name Gender Table (assets/names_gender.csv)
+   Compiled from public-domain U.S. Social Security Administration baby name
+   frequency lists.
