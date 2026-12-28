@@ -13,7 +13,7 @@ Thank you for your interest in contributing to Audioworm!
    .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
    ```
-3. Model weights (`models/zonos3/`, `models/nllb200/`) and `bin/zonos3-worker.exe` are excluded from git due to size. See [README.md](README.md#model-weights--native-worker-source-builds) for setup instructions.
+3. Model weights (`models/zonos3/`, `models/nllb200/`) and `bin/zonos3-worker.exe` are excluded from git due to size. See [docs/development.md](docs/development.md#model-weights--native-worker-source-builds) for setup instructions.
 
 ## Checks Before Opening a Pull Request
 

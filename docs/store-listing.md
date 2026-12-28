@@ -1,118 +1,138 @@
-# Audioworm — Application Store Listing (Microsoft Store)
+# Audioworm Microsoft Store Listing
 
-This document contains ready-to-use copy, ASO keywords, and screenshot messaging for listing **Audioworm** in the **Microsoft Store** (or similar Windows software directories). It shares Audioworm's core positioning with [README.md](../README.md) while tailoring tone and structure for store shoppers discovering the app for the first time.
+This file is formatted directly for **Microsoft Partner Center** fields (plain text where required, no Markdown inside copy-paste blocks, no manual bullets in Product Features, and limits verified against official Microsoft Store guidelines).
 
-> **Important Pre-Submission Notes**
-> - **License requirement (free / non-commercial):** The bundled `NLLB-200-Distilled-600M` translation model is licensed under **CC-BY-NC-4.0 (Non-Commercial Use Only)**. Audioworm must be distributed for free if this model remains bundled.
-> - **Packaging:** The repository currently builds an Inno Setup `.exe` installer (`installer/Output/Audioworm.exe`, unsigned). For Microsoft Store distribution, confirm whether you will submit as a Win32 installer (which typically requires code signing) or package as MSIX.
-> - **Verified scope:** Do not advertise word-level highlighting (Audioworm provides **sentence-level** highlighting and click-to-seek), OCR for scanned PDFs, DRM removal, or cloud sync.
+> **Before submitting**
+> - **Free / non-commercial requirement:** The bundled offline translation model (`NLLB-200-Distilled-600M` by Meta AI) is licensed under **CC-BY-NC-4.0 (Non-Commercial Use Only)**. Keep Audioworm free if that model remains bundled.
+> - **Packaging note:** The repo currently builds an unsigned Windows `.exe` installer. Microsoft Store submission typically requires a signed Win32 installer or an MSIX package.
+> - **Accuracy check:** Keep **sentence-level** highlighting (not word-level), text-based non-DRM files (no scanned PDFs), and English-only Character Voices.
 
 ---
 
-## 1. Product Title & Tagline
+## 1. Title & Tagline
 
-- **App Title:** `Audioworm — Offline Audiobook Reader & Creator`
-- **Alternative Short Title:** `Audioworm`
-- **Short Tagline (one-liner):** `Turn your PDF and EPUB books into expressive audiobooks — offline on Windows.`
+- **App Title:** `Audioworm: Offline Audiobook Reader & Creator`
+- **Short Title (under 50 chars):** `Audioworm`
+- **Tagline:** `Everything an audiobook lover needs, in one calm Windows app.`
 
 ---
 
 ## 2. Short Description
 
-*(176 characters — concise summary suitable for store cards and search snippets)*
+*(223 characters. Microsoft Store allows up to 1,000 characters, and shows the first 270 characters immediately before "Read more".)*
 
-> Turn PDF and EPUB books into natural audiobooks right on your Windows PC. Read along with synced highlights, assign character voices, and translate across 43 languages offline.
-
----
-
-## 3. Full Application Description
-
-Listen to your own books without uploading them to the cloud or paying monthly fees.
-
-Audioworm is a free, private Windows desktop app that turns text-based PDF and EPUB books into natural, expressive audiobooks right on your PC. All voices, speech synthesis, and offline translation tools are built in — install once and keep reading, translating, and listening even without an internet connection.
-
-**Turn books into expressive narration**
-Drop in a PDF or EPUB book, review or tidy up its detected chapters, and choose from 10 built-in English voices. Shape the delivery with 7 English accent options, 8 emotion and mood presets, pitch, expressiveness, and speaking pace controls — and preview every setting before you generate. Chapters generate in the background with pause and resume, so you can start listening to Chapter 1 while the rest finishes.
-
-**Bring dialogue to life with Character Voices**
-For English fiction and scripts, Audioworm automatically spots speaking characters in quoted dialogue, labeled lines, and script cues. Review each detected speaker, hear a quick preview, and assign unique voices, accents, and moods while your narrator handles the rest.
-
-**Read along in sync**
-Open Reading Mode to follow every sentence highlighted in time with playback, or click any sentence to jump straight to that spot. Adjust font size and line width, switch between full-book scroll and chapter view, go fullscreen, save bookmarks with notes, and pick from System, Dark, Light, or Sepia themes.
-
-**Translate and listen across 43 languages**
-Translate books offline into 43 languages (44 locale options), including 10 Indian languages and right-to-left scripts such as Arabic, Hebrew, and Urdu. Choose Balanced accuracy or Fast speed, read translated editions alongside the original, or generate audio in the translated language.
-
-**One home for all your audiobooks**
-Already own M4B or MP3 audiobooks? Import single files or entire multi-file folders (up to 4 GB) with embedded chapters, titles, authors, and covers preserved. Manage everything through a clean player featuring 15s/30s skip buttons, playback speed (0.2× to 3.0×), chapter crossfades, sleep timer, and keyboard/media keys.
-
-**Custom pronunciations & flexible export**
-Fix unusual names, acronyms, and technical terms globally or per book using whole-word, exact-phrase, or regex rules with live preview. When you're ready to take a book on the go, export the full combined audiobook or individual chapters (MP3, or M4B preserved for single-file M4B imports), or export books and translations as PDF or EPUB 3.
-
-**Built for local-first reading**
-Audioworm requires no account, no subscription, and no cloud uploads. Your books, audio, and bookmarks stay in your Windows user folder (`%LOCALAPPDATA%\Audioworm`). Note that local library files are stored unencrypted and protected by your Windows account permissions (use BitLocker for encryption at rest).
-
-**Good to know before installing**
-- Supports text-based, non-encrypted PDF and EPUB files up to 100 MB (2,000 PDF pages max) and M4B/MP3 imports up to 4 GB. Scanned/image-only PDFs and DRM-protected books are not supported.
-- Character Voices is currently available for English books with detected dialogue.
-- Uses ~1.91 GiB installed (~4 GB free disk space recommended during installation) because all offline voice and translation models are bundled in.
-- Works on CPU out of the box and automatically accelerates narration on Vulkan-capable GPUs.
-- Free and open-source (`GPL-3.0-or-later`). The bundled offline translation model (`NLLB-200-Distilled-600M` by Meta AI) is licensed separately under **CC-BY-NC-4.0 (Non-Commercial Use Only)**.
+```text
+All your books and audiobooks in one free Windows app. Read PDF and EPUB books, convert them into audiobooks with natural and character voices, translate across 43 languages, and listen to your own M4B or MP3 files offline.
+```
 
 ---
 
-## 4. Key Feature Highlights (Store Bullet List)
+## 3. Main Description (Plain Text, Copy-Paste Ready)
 
-- Turn text-based PDF and EPUB books into natural 44.1 kHz audiobooks completely offline
-- 10 built-in English voices with 7 accent options, 8 mood presets, pitch, and pace controls
-- Automatic Character Voices for English dialogue, labeled quotes, and scripts
-- Sentence-synced Reading Mode with click-to-seek, bookmarks with notes, and Light/Dark/Sepia themes
-- Offline translation across 43 languages (including 10 Indian languages and RTL scripts)
-- Custom pronunciation dictionary (whole word, exact phrase, or regex) with live preview
-- Import M4B and MP3 audiobooks with embedded chapters and covers preserved
-- Export full-book or chapter audio (MP3/M4B), plus PDF and EPUB 3 documents
+*(Plain text only with no Markdown formatting, under Microsoft Store's 10,000-character limit.)*
+
+```text
+Everything an audiobook lover needs, all in one place on your Windows PC.
+
+Audioworm is a completely free app that runs locally offline with no account, no subscription, and no internet required after setup. Import your own M4B and MP3 audiobooks, read PDF and EPUB books comfortably, turn books into natural audiobooks with different voices for different characters, and translate books into 43 languages right on your computer.
+
+ALL IN ONE PLACE FOR AUDIOBOOK LOVERS
+Keep every book you read, every audiobook you create, and every audiobook you already own inside one clean library. Search by title or author, sort by recently played or title, see your progress right on each cover, and press play straight from the library grid.
+
+IMPORT AND LISTEN TO YOUR OWN AUDIOBOOKS
+Already have M4B or MP3 audiobooks? Drag in a single file or an entire folder (up to 4 GB). Embedded chapters, titles, authors, and covers come in automatically. Enjoy a focused player built for long listening sessions with smooth chapter transitions, 15-second rewind, 30-second skip ahead, playback speeds from 0.2x to 3x, a sleep timer (15, 30, 45, 60 minutes, or end of chapter), chapter switcher, bookmarks with notes, keyboard shortcuts, and media key support.
+
+READ PDF AND EPUB BOOKS WITH FLEXIBLE MODES AND DISPLAY OPTIONS
+Add text-based PDF or EPUB books in Read Only mode whenever you just want to read. Switch between full-book scroll and chapter-by-chapter view, resize text from 12 to 40 pt, choose Narrow, Medium, or Wide line widths, enter fullscreen mode, and pick System, Dark, Light, or Sepia themes. When audio is ready, each sentence lights up in time with playback, and clicking any sentence jumps right to that spot.
+
+CONVERT YOUR BOOKS INTO AUDIOBOOKS
+Drop in a PDF or EPUB (up to 100 MB and 2,000 PDF pages). Audioworm cleans up repeating headers and footers on PDF pages, fixes awkward line breaks, organizes chapters, and even creates a neat cover if one is missing. Review, rename, merge, or delete chapters before saving, check estimated listening times, pause or resume anytime, and start listening to Chapter 1 while later chapters finish in the background.
+
+NATURAL VOICES THAT FIT THE BOOK
+Choose from 10 built-in English voices (five women and five men), 7 English accents (American, British, Indian English, Irish, Scottish, Australian, and Welsh), and 8 mood presets from calm and reflective to dramatic or suspense. Adjust pitch, expressiveness, and speaking pace, and hear a quick sample before generating.
+
+ASSIGN DIFFERENT VOICES FOR DIFFERENT CHARACTERS
+Turn on Character Voices for English stories, novels, and scripts, and Audioworm spots speaking characters automatically in quoted dialogue, labeled lines, and script cues. Preview each character's line and customize their voice, accent, mood, and pitch while your narrator reads everything else.
+
+TRANSLATE BOOKS INTO 43 LANGUAGES
+Read a book in another language or keep it side by side with the original. Audioworm translates offline across 43 languages (44 regional options), including 10 Indian languages and right-to-left languages such as Arabic, Hebrew, and Urdu. It detects your book's language automatically on import and offers Balanced (more accurate) or Fast translation in Settings.
+
+TRANSLATE AND CONVERT INTO AN AUDIOBOOK
+Pick the language you want, turn on audio generation, and Audioworm handles both steps automatically: it translates the book first and then turns the translated edition into a spoken audiobook.
+
+VARIOUS OPTIONS TO CONTROL YOUR EXPERIENCE
+Make Audioworm feel right for you with generation pace controls (0.25x to 3x), a custom pronunciation dictionary for tricky names and acronyms (global or per book, up to 500 rules, with instant audio preview), Auto/GPU/CPU hardware mode, Balanced or Fast translation quality, custom PNG or JPG covers, editable book details, disk space stats, and one-click access to your library folder.
+
+EXPORT AND LISTEN ANYWHERE
+Take your audiobooks to a phone, tablet, or MP3 player. Export the full combined audiobook or individual chapters as MP3 (or keep M4B intact for single-file M4B imports). Export original or translated books as PDF (including right-to-left and international scripts) or EPUB with cover art and a table of contents.
+
+COMPLETELY FREE, LOCAL, AND OFFLINE
+No sign-in. No monthly fee. No ads. No cloud uploads. Every voice and translation tool comes bundled inside the app, so once it is installed you can turn off Wi-Fi and keep using everything locally. Your books, audio files, and bookmarks stay in a normal Windows folder on your PC (not encrypted by the app itself), and when uninstalling, Audioworm asks if you want to keep your library.
+
+GOOD TO KNOW
+Windows 10 or 11 (64-bit) recommended with about 4 GB free disk space for download and installation.
+Supports text-based, non-encrypted PDF and EPUB files up to 100 MB (2,000 PDF pages) and DRM-free M4B or MP3 audiobooks up to 4 GB. Scanned PDFs are not supported.
+Character Voices and English accent controls currently apply to English books.
+Free and open source. The bundled offline translation feature is for non-commercial use only.
+```
 
 ---
 
-## 5. Search Keywords (Microsoft Store Compliant)
+## 4. Product Features (No Manual Bullets, Paste One Per Slot)
 
-Microsoft Store allows up to **7 search terms** (each ≤ 30 characters, ≤ 21 words total across all terms):
+Microsoft Store accepts up to **20 entries**, max **200 characters each**, and adds bullet points automatically.
+
+1. `All your ebooks, generated audiobooks, and M4B or MP3 collections organized in one calm Windows library`
+2. `Import and play M4B or MP3 audiobooks up to 4 GB with chapters, covers, smooth transitions, sleep timer, and bookmarks`
+3. `Read PDF and EPUB books with full-book or chapter view, adjustable text size and width, fullscreen, and 4 themes`
+4. `Sentence-synced Reading Mode lights up each sentence as it plays, with one-click jump to any line`
+5. `Convert text-based PDF and EPUB books into audiobooks with smart chapter cleanup and background generation`
+6. `10 natural built-in English voices with 7 accent options, 8 moods, pitch, expressiveness, and live preview`
+7. `Assign different voices, accents, and moods to characters in English stories, novels, and scripts`
+8. `Translate books offline across 43 languages, including 10 Indian languages and Arabic, Hebrew, and Urdu`
+9. `Translate and convert any supported book into a spoken audiobook in the translated language in one flow`
+10. `Completely free and offline after install with no account, no subscription, no ads, and no cloud uploads`
+11. `Customize pronunciation rules with live preview, speeds, hardware mode, covers, notes, and storage controls`
+12. `Export full audiobooks or single chapters (MP3 or M4B), plus PDF and EPUB books and translations to use anywhere`
+
+---
+
+## 5. Search Terms (Microsoft Store Compliant)
+
+Up to **7 phrases**, max **40 characters each**, max **21 words total**. None repeat words already in the title (`Audioworm`, `Offline`, `Audiobook`, `Reader`, `Creator`).
 
 | # | Search Term | Characters | Words |
 | :--- | :--- | :---: | :---: |
-| 1 | `audiobook creator` | 17 | 2 |
-| 2 | `pdf to audiobook` | 16 | 3 |
-| 3 | `epub reader read aloud` | 22 | 4 |
-| 4 | `offline text to speech` | 22 | 4 |
-| 5 | `offline book translator` | 23 | 3 |
-| 6 | `m4b mp3 player` | 14 | 3 |
-| 7 | `character voices` | 16 | 2 |
+| 1 | `pdf to audio` | 12 | 3 |
+| 2 | `epub text to speech` | 19 | 4 |
+| 3 | `book translator` | 15 | 2 |
+| 4 | `read aloud books` | 16 | 3 |
+| 5 | `m4b mp3 player` | 14 | 3 |
+| 6 | `character voices` | 16 | 2 |
+| 7 | `tts narrator voice` | 18 | 3 |
 
-**Totals:** 7 terms &bull; 21 words (exact Microsoft Store limit compliance).
-
-### Additional Discovery Keywords (for non-MS directories / web listings)
-`text to speech windows`, `local tts`, `private audiobook app`, `pdf reader aloud`, `ebook narrator`, `synced reading`, `ai narrator offline`, `no subscription audiobook`
+**Totals:** 7 terms, 20 words total (under the 21-word limit), all 12 to 19 characters (under the 40-character limit).
 
 ---
 
-## 6. Promotional Text / Release Highlights
+## 6. What's New & License Note (Plain Text)
 
-- **Short Promo Blurb (for feature banners or launch posts):**
-  > Meet Audioworm — a private, offline Windows app that reads your PDF and EPUB books aloud with natural voices, automatic character dialogue, synced highlighting, and 43-language translation. No account, no subscription, and nothing uploaded to the cloud.
 - **What's New (Initial Release):**
-  > Initial public release of Audioworm for Windows 10 & 11 (64-bit). Includes bundled offline narration (10 voices + Character Voices), sentence-synced Reading Mode, 43-language offline translation, M4B/MP3 audiobook import, custom pronunciation dictionary, and MP3/M4B/PDF/EPUB export.
+  > Welcome to Audioworm for Windows. Enjoy one home for reading PDF and EPUB books, listening to M4B and MP3 audiobooks, creating natural and character-voiced audiobooks, translating across 43 languages, converting translations straight into audio, and exporting anywhere, all free and offline on your PC.
+- **License Note:**
+  > Audioworm is free and open source under GPL-3.0-or-later. The bundled offline translation model (NLLB-200-Distilled-600M by Meta AI) is licensed separately under CC-BY-NC-4.0 (Non-Commercial Use Only).
 
 ---
 
-## 7. Six Promotional Screenshots — Sequence & Messaging
+## 7. Six Screenshots: Sequence & Store Headlines
 
-Recommended export dimensions: **`1920×1080` (16:9 PNG)** for desktop store listings and GitHub README reuse. Keep a consistent dark theme (`#121413` background with `#2BB673` emerald accents) matching the app UI, using crisp device framing and short 3–6 word headlines.
+Recommended export size: **`1920x1080` (16:9 PNG)** using the app's dark theme and green accents, with short headlines legible on a store card.
 
-| Order | Proposed Filename | Store Headline | Sub-caption / Supporting Line | What to Show on Screen |
+| Order | Filename | Store Headline | Short Caption | What to Show |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | `01-library-overview.png` | **Your Private Audiobook Library** | Organize generated books and M4B/MP3 audiobooks — offline on Windows. | Main Library grid with colorful book covers, progress strips, search bar, and bottom player bar. |
-| **2** | `02-add-book-voices.png` | **Natural Voices, Built Right In** | Turn PDF and EPUB books into expressive narration with 10 voices. | Add Book wizard showing voice picker, accent/emotion presets, speed slider, and preview button. |
-| **3** | `03-character-voices.png` | **Bring Dialogue to Life** | Automatically cast distinct voices for speaking characters. | Character Voices assignment screen showing detected characters, sample lines, and assigned voices. |
-| **4** | `04-reading-mode-sync.png` | **Read Along in Sync** | Sentence highlighting, click-to-seek, notes, and Dark, Light, or Sepia themes. | Reading Mode with a glowing highlighted sentence, bookmark drawer, and theme/font toolbar visible. |
-| **5** | `05-offline-translation.png` | **Translate Into 43 Languages** | Read side by side or generate narration in the translated language. | Translate dialog / bilingual edition switcher showing source and translated text (consider showcasing an Indian or RTL script alongside English). |
-| **6** | `06-player-and-export.png` | **Listen & Export Anywhere** | Sleep timer, speed controls, and MP3, M4B, PDF, or EPUB 3 export. | Book Detail page showing chapter list, ready badges, persistent bottom player bar, and open export menu. |
+| **1** | `01-library-overview.png` | **All Your Books in One Place** | Generated audiobooks, PDFs, EPUBs, and M4B/MP3 files in one library. | Library grid with covers, progress bars, search, and bottom player. |
+| **2** | `02-add-book-voices.png` | **Natural Voices, Built In** | Convert PDF and EPUB books with 10 voices, 7 accents, and 8 moods. | Add Book screen with voice picker, presets, speed slider, and preview. |
+| **3** | `03-character-voices.png` | **Voices for Every Character** | Assign different voices to speaking characters automatically. | Character Voices screen with detected speakers, sample lines, and assigned voices. |
+| **4** | `04-reading-mode-sync.png` | **Read Along in Your Style** | Highlighted sentences, click-to-jump, bookmarks, and 4 themes. | Reading Mode with active highlighted sentence, notes, and display controls. |
+| **5** | `05-offline-translation.png` | **Translate & Listen Offline** | Translate across 43 languages and turn translations into audiobooks. | Translation picker or bilingual view (consider showing an Indian or RTL language). |
+| **6** | `06-player-and-export.png` | **Listen & Export Anywhere** | Sleep timer, speed controls, and MP3, M4B, PDF, or EPUB export. | Book page with chapters, ready indicators, player bar, and open export menu. |
