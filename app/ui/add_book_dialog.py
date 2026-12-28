@@ -247,6 +247,23 @@ class _ClickableOptionCard(QFrame):
         if self._enabled_card:
             self.clicked.emit()
 
+    def _apply_visual_state(self) -> None:
+        """Subclasses override to refresh icons/styles when enabled or selected."""
+
+    def set_enabled_card(self, enabled: bool, tooltip: str = "") -> None:
+        """Enable or disable selection with calm muted visuals and explanatory tooltip."""
+        self._enabled_card = enabled
+        self.setProperty("disabled_card", "false" if enabled else "true")
+        self.setCursor(
+            Qt.CursorShape.PointingHandCursor if enabled else Qt.CursorShape.ArrowCursor
+        )
+        self.setFocusPolicy(
+            Qt.FocusPolicy.StrongFocus if enabled else Qt.FocusPolicy.NoFocus
+        )
+        self.setToolTip(tooltip)
+        self._apply_visual_state()
+        self._repolish()
+
     def _repolish(self) -> None:
         self.style().unpolish(self)
         self.style().polish(self)
@@ -417,20 +434,6 @@ class _ModeOptionCard(_ClickableOptionCard):
         """Update selected state, border highlight, and check indicator."""
         self._selected = selected
         self.setProperty("selected", "true" if selected else "false")
-        self._apply_visual_state()
-        self._repolish()
-
-    def set_enabled_card(self, enabled: bool, tooltip: str = "") -> None:
-        """Enable or disable selection with calm muted visuals and explanatory tooltip."""
-        self._enabled_card = enabled
-        self.setProperty("disabled_card", "false" if enabled else "true")
-        self.setCursor(
-            Qt.CursorShape.PointingHandCursor if enabled else Qt.CursorShape.ArrowCursor
-        )
-        self.setFocusPolicy(
-            Qt.FocusPolicy.StrongFocus if enabled else Qt.FocusPolicy.NoFocus
-        )
-        self.setToolTip(tooltip)
         self._apply_visual_state()
         self._repolish()
 
@@ -2378,8 +2381,12 @@ class AddBookDialog(QDialog):
         if self._cleaned_up:
             return
         self._cleaned_up = True
-        self.cast_panel.cleanup()
-        self.voice_selector.cleanup()
+        cast_panel = getattr(self, "cast_panel", None)
+        if cast_panel is not None:
+            cast_panel.cleanup()
+        voice_selector = getattr(self, "voice_selector", None)
+        if voice_selector is not None:
+            voice_selector.cleanup()
         thread = self._extract_thread
         self._extract_thread = None
         if thread is not None:

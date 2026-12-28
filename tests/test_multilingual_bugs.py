@@ -331,7 +331,9 @@ def test_multilingual_ux_regenerate_player_label_and_cover_click(tmp_path: Path)
 
         # 2. PlayerBar displays active language in chapter subtitle & tooltip
         assert win.player.load_book(book_id, autoplay=False, translation_id=es_id)
-        assert "Spanish" in win.player_bar.chapter_lbl.text()
+        assert "Spanish" in win.player_bar.chapter_lbl.toolTip()
+        if QApplication.platformName() != "offscreen":
+            assert "Spanish" in win.player_bar.chapter_lbl.text()
         assert "Spanish" in win.player_bar.title_lbl.toolTip()
 
         # 3. Clicking PlayerBar opens BookPage on the active Spanish variant

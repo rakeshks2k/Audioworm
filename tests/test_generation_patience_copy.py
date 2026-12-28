@@ -54,27 +54,30 @@ def test_generation_time_note_sits_under_header_across_dialogs(tmp_path: Path) -
     vp.close()
 
     # TranslateDialog: hidden on Screen 1, visible under header on Screen 2
-    td = TranslateDialog(
-        store,
-        tokens,
-        "Test Book",
-        source_language="en_us",
-        default_target_language="es",
-        default_generate_audio=False,
-        models_ok=True,
-    )
-    td.show()
-    QApplication.processEvents()
-    assert td.gen_time_note.isHidden()
+    from unittest.mock import patch
 
-    td.generate_audio_chk.setChecked(True)
-    td.start_btn.click()
-    QApplication.processEvents()
-    assert not td.gen_time_note.isHidden()
-    assert td.gen_time_note.text() == strings.GEN_TIME_NOTE
-    assert td.gen_time_note.y() >= td.subtitle_lbl.y()
-    assert td.gen_time_note.y() < td.stack.y()
-    td.close()
+    with patch("app.ui.translate_dialog.is_translation_model_available", return_value=True):
+        td = TranslateDialog(
+            store,
+            tokens,
+            "Test Book",
+            source_language="en_us",
+            default_target_language="es",
+            default_generate_audio=False,
+            models_ok=True,
+        )
+        td.show()
+        QApplication.processEvents()
+        assert td.gen_time_note.isHidden()
+
+        td.generate_audio_chk.setChecked(True)
+        td.start_btn.click()
+        QApplication.processEvents()
+        assert not td.gen_time_note.isHidden()
+        assert td.gen_time_note.text() == strings.GEN_TIME_NOTE
+        assert td.gen_time_note.y() >= td.subtitle_lbl.y()
+        assert td.gen_time_note.y() < td.stack.y()
+        td.close()
 
     # AddBookDialog: hidden on Steps 1-3, visible directly under "Choose voice and delivery"
     ad = AddBookDialog(store, tokens, models_ok=True)

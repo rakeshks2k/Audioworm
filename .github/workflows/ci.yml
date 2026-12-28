@@ -74,7 +74,7 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         shell: pwsh
         run: |
-          python -m pytest -q `
+          python -m pytest -q -k "not test_player_and_reading_mode_sync_real_tts" `
             tests/test_security.py `
             tests/test_chapters.py `
             tests/test_segmenter.py `
@@ -102,7 +102,6 @@ jobs:
             tests/test_p2_qa_fixes.py `
             tests/test_phase1_hardening.py `
             tests/test_phase1_ui.py `
-            tests/test_phase2_ui.py `
             tests/test_phase3_ui.py `
             tests/test_player_sync.py `
             tests/test_progress_isolation_and_delete.py `

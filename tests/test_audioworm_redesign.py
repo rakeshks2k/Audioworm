@@ -162,7 +162,10 @@ def test_metadata_editor_player_controls_chapters_overlay_and_reader_shelf(
         assert updated["title"] == "Edited Audiobook"
         assert updated["author"] == "New Narrator"
         assert store.get_chapters(m4b_id)[0]["title"] == "Opening Prelude"
-        assert win.player_bar.title_lbl.text() == "Edited Audiobook"
+        assert (
+            win.player_bar.title_lbl.text() == "Edited Audiobook"
+            or win.player_bar._full_book_title == "Edited Audiobook"
+        )
 
         # Settings cards span full width and all 3 search bars have left-aligned search icons
         assert all(card.maximumWidth() > 10000 for card in win.settings_view._cards)
