@@ -129,47 +129,63 @@ try {
     $pyScript = @'
 import sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 src = Path(sys.argv[1])
 out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
-BG = (18, 20, 19, 255)  # #121413
+DARK_BG = (18, 20, 19, 255)      # #121413 (matches app canvas for SplashScreen)
+YELLOW_BG = (239, 173, 22, 255)  # #EFAD16 (matches full-bleed logo edge)
 
 im = Image.open(src).convert("RGBA")
 
-def save_fit(name, w, h, fill_ratio, bg=None):
+def round_corners(img_rgba: Image.Image, radius_ratio: float = 0.18) -> Image.Image:
+    w, h = img_rgba.size
+    ss = max(w, h, 256) * 2
+    base = img_rgba.resize((ss, ss), Image.Resampling.LANCZOS)
+    mask = Image.new("L", (ss, ss), 0)
+    draw = ImageDraw.Draw(mask)
+    r = int(round(ss * radius_ratio))
+    draw.rounded_rectangle((0, 0, ss - 1, ss - 1), radius=r, fill=255)
+    out_im = Image.new("RGBA", (ss, ss), (0, 0, 0, 0))
+    out_im.paste(base, (0, 0), mask)
+    return out_im.resize((w, h), Image.Resampling.LANCZOS)
+
+def save_fit(name, w, h, fill_ratio, bg=None, rounded=False):
     canvas = Image.new("RGBA", (w, h), bg if bg is not None else (0, 0, 0, 0))
     target = max(1, int(round(min(w, h) * fill_ratio)))
     icon = im.resize((target, target), Image.Resampling.LANCZOS)
+    if rounded:
+        icon = round_corners(icon, 0.18)
     x = (w - target) // 2
     y = (h - target) // 2
     canvas.alpha_composite(icon, (x, y))
     canvas.save(out / name, "PNG", optimize=True)
 
 count = 0
-def emit(name, w, h, ratio, bg=None):
+def emit(name, w, h, ratio, bg=None, rounded=False):
     global count
-    save_fit(name, w, h, ratio, bg)
+    save_fit(name, w, h, ratio, bg, rounded)
     count += 1
 
 # Store & tile logos (base 100% + 200% scale)
-for base, w, h, ratio, bg in [
-    ("StoreLogo", 50, 50, 0.92, None),
-    ("Square44x44Logo", 44, 44, 0.92, None),
-    ("Square71x71Logo", 71, 71, 0.78, BG),
-    ("Square150x150Logo", 150, 150, 0.72, BG),
-    ("Square310x310Logo", 310, 310, 0.62, BG),
-    ("Wide310x150Logo", 310, 150, 0.68, BG),
-    ("SplashScreen", 620, 300, 0.56, BG),
+# Square tiles are strictly 100% full-bleed with NO dark border frame.
+for base, w, h, ratio, bg, rounded in [
+    ("StoreLogo", 50, 50, 1.00, None, False),
+    ("Square44x44Logo", 44, 44, 1.00, None, False),
+    ("Square71x71Logo", 71, 71, 1.00, None, False),
+    ("Square150x150Logo", 150, 150, 1.00, None, False),
+    ("Square310x310Logo", 310, 310, 1.00, None, False),
+    ("Wide310x150Logo", 310, 150, 0.80, YELLOW_BG, True),
+    ("SplashScreen", 620, 300, 0.56, DARK_BG, True),
 ]:
-    emit(f"{base}.scale-100.png", w, h, ratio, bg)
-    emit(f"{base}.scale-200.png", w * 2, h * 2, ratio, bg)
+    emit(f"{base}.scale-100.png", w, h, ratio, bg, rounded)
+    emit(f"{base}.scale-200.png", w * 2, h * 2, ratio, bg, rounded)
 
-# Unplated taskbar / Start / Alt+Tab icons (transparent background)
+# Unplated taskbar / Start / Alt+Tab icons (clean rounded transparent corners, no outline)
 for px in (16, 24, 32, 48, 256):
-    emit(f"Square44x44Logo.targetsize-{px}_altform-unplated.png", px, px, 0.94, None)
-    emit(f"Square44x44Logo.targetsize-{px}_altform-lightunplated.png", px, px, 0.94, None)
+    emit(f"Square44x44Logo.targetsize-{px}_altform-unplated.png", px, px, 0.94, None, True)
+    emit(f"Square44x44Logo.targetsize-{px}_altform-lightunplated.png", px, px, 0.94, None, True)
 
 print(f"Generated {count} MSIX logo assets in {out}")
 '@

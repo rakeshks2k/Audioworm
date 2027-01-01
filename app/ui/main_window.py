@@ -893,6 +893,7 @@ class MainWindow(QMainWindow):
         self._last_non_reader_nav = "book"
         is_gen = self.generator.is_generating(book_id)
         is_trans = self.generator.is_translating(book_id)
+        is_queued = self.generator.has_queued_audio(book_id)
         playing_ch = (
             self.player.current_chapter_idx if self.player.book_id == book_id else None
         )
@@ -900,6 +901,7 @@ class MainWindow(QMainWindow):
             book_id,
             is_generating=is_gen,
             is_translating=is_trans,
+            is_audio_queued=is_queued,
             is_paused=self.generator.is_paused(),
             playing_chapter_idx=playing_ch,
             is_playing=self.player.is_playing(),
@@ -1236,6 +1238,9 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(self.reader_view)
         self.reader_view.open_book(
             book_id, ch_idx, translation_id=tid, from_book_page=from_book_page
+        )
+        self.reader_view.set_book_job_active(
+            book_id, self.generator.is_audio_busy_or_queued(book_id)
         )
         last_tev = self.generator.last_translation_event
         if (
@@ -1636,6 +1641,9 @@ class MainWindow(QMainWindow):
                 ev, is_paused=self.generator.is_paused()
             )
         if self.reader_view._book_id == ev.book_id:
+            self.reader_view.set_book_job_active(
+                ev.book_id, self.generator.is_audio_busy_or_queued(ev.book_id)
+            )
             if ev.kind == "chapter_done":
                 self.reader_view.refresh_translation_variants(
                     ev.book_id, select_translation_id=ev.translation_id
@@ -1674,6 +1682,10 @@ class MainWindow(QMainWindow):
             self.show_toast(ev.message or "Translation failed.")
 
     def _on_translation_state_changed(self, book_id: str) -> None:
+        if self.reader_view._book_id == book_id:
+            self.reader_view.set_book_job_active(
+                book_id, self.generator.is_audio_busy_or_queued(book_id)
+            )
         if (
             self.stack.currentWidget() is self.book_page
             and self.book_page._book_id == book_id
@@ -1683,11 +1695,13 @@ class MainWindow(QMainWindow):
             )
             is_trans = self.generator.is_translating(book_id)
             is_gen = self.generator.is_generating(book_id)
+            is_queued = self.generator.has_queued_audio(book_id)
             is_paused = self.generator.is_paused()
             self.book_page.load_book(
                 book_id,
                 is_generating=is_gen,
                 is_translating=is_trans,
+                is_audio_queued=is_queued,
                 is_paused=is_paused,
                 playing_chapter_idx=playing_ch,
             )
@@ -1889,6 +1903,10 @@ class MainWindow(QMainWindow):
             self.book_page.update_generation_event(ev, is_paused=self.generator.is_paused())
         elif self.stack.currentWidget() is self.chapters_page:
             self.chapters_page.update_generation_event(ev)
+        if self.reader_view._book_id == ev.book_id:
+            self.reader_view.set_book_job_active(
+                ev.book_id, self.generator.is_audio_busy_or_queued(ev.book_id)
+            )
         if ev.kind == "chapter_done":
             if self._lib_pb_key and self._lib_pb_key[0] == ev.book_id:
                 self._lib_pb_key = None
@@ -1920,6 +1938,10 @@ class MainWindow(QMainWindow):
 
     def _on_generation_state_changed(self, book_id: str) -> None:
         self.library_view.refresh()
+        if self.reader_view._book_id == book_id:
+            self.reader_view.set_book_job_active(
+                book_id, self.generator.is_audio_busy_or_queued(book_id)
+            )
         if (
             self.stack.currentWidget() is self.book_page
             and self.book_page._book_id == book_id
@@ -1929,11 +1951,13 @@ class MainWindow(QMainWindow):
             )
             is_gen = self.generator.is_generating(book_id)
             is_trans = self.generator.is_translating(book_id)
+            is_queued = self.generator.has_queued_audio(book_id)
             is_paused = self.generator.is_paused()
             self.book_page.load_book(
                 book_id,
                 is_generating=is_gen,
                 is_translating=is_trans,
+                is_audio_queued=is_queued,
                 is_paused=is_paused,
                 playing_chapter_idx=playing_ch,
             )

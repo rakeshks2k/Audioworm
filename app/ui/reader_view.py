@@ -71,8 +71,25 @@ READER_FONT_MIN = 12
 READER_FONT_MAX = 40
 READER_FONT_DEFAULT = 18
 READER_WIDTH_OPTIONS = (("Narrow", 560), ("Medium", 680), ("Wide", 820))
+READER_WIDTH_MIN = READER_WIDTH_OPTIONS[0][1]
+READER_WIDTH_DEFAULT = READER_WIDTH_OPTIONS[1][1]
+READER_WIDTH_MAX = READER_WIDTH_OPTIONS[-1][1]
 READER_VIEW_FULL = "full"
 READER_VIEW_CHAPTERS = "chapters"
+
+
+def _compute_reader_column_width(avail_w: int, preset: int) -> int:
+    """Compute a responsive reading column width for Narrow/Medium/Wide presets."""
+    avail = max(320, int(avail_w))
+    max_fit = max(300, avail - 48)
+    if preset <= READER_WIDTH_MIN:
+        target = max(READER_WIDTH_MIN, min(760, round(avail * 0.55)))
+    elif preset >= READER_WIDTH_MAX:
+        side_pad = 48 if avail < 900 else 96
+        target = min(1600, max(300, avail - side_pad))
+    else:
+        target = max(720, min(1080, round(avail * 0.74)))
+    return min(target, max_fit)
 
 
 @dataclass(frozen=True)
@@ -302,12 +319,15 @@ class ReaderView(QWidget):
         self._shelf_dirty = False
         self._last_saved_reading_pos: tuple[str, int | None, int, int] | None = None
         self._return_to_book_page = False
+        self._book_job_active = False
 
         # Restore validated reader preferences
         self._font_size = self._load_int_setting(
             "reader_font_size", READER_FONT_DEFAULT, READER_FONT_MIN, READER_FONT_MAX
         )
-        self._line_width = self._load_int_setting("reader_width", 680, 560, 820)
+        self._line_width = self._load_int_setting(
+            "reader_width", READER_WIDTH_DEFAULT, READER_WIDTH_MIN, READER_WIDTH_MAX
+        )
         saved_rtheme = self.storage.get_setting("reader_theme", "")
         self._reader_theme = (
             saved_rtheme if saved_rtheme in ("light", "sepia", "dark") else tokens.mode
@@ -1090,7 +1110,7 @@ class ReaderView(QWidget):
     def _update_text_margins(self) -> None:
         sb_w = 12
         avail_w = max(320, self.text_edit.width() - sb_w)
-        col_w = min(self._line_width, max(300, avail_w - 48))
+        col_w = _compute_reader_column_width(avail_w, self._line_width)
         pad_x = max(24, (avail_w - col_w) // 2)
         pad_top = 12
         if self.exit_fullscreen_btn.isVisible():
@@ -1935,6 +1955,15 @@ class ReaderView(QWidget):
             self.show_player_btn.setText("Show player")
         self._refresh_show_player_icon()
 
+    def set_book_job_active(self, book_id: str, active: bool) -> None:
+        """Track whether a translation, queued audio job, or audio generation is active."""
+        if self._book_id != book_id:
+            return
+        active_flag = bool(active)
+        if active_flag != self._book_job_active:
+            self._book_job_active = active_flag
+            self._refresh_audio_controls()
+
     def _refresh_audio_controls(self) -> None:
         if not self._book_id:
             self._has_ready_audio = False
@@ -1959,6 +1988,7 @@ class ReaderView(QWidget):
                 trans
                 and (total <= 0 or ready < total)
                 and not is_generating
+                and not self._book_job_active
                 and str(trans.get("text_status")) == "ready"
             )
             self.gen_audio_btn.setText("Resume audio" if has_ready else "Generate audio")
@@ -2029,6 +2059,7 @@ class ReaderView(QWidget):
             return
 
         self._book_id = book_id
+        self._book_job_active = False
         self.trans_progress_lbl.clear()
         self.trans_progress_box.hide()
         if self._surface_dirty:
@@ -2546,8 +2577,8 @@ class ReaderView(QWidget):
             self._apply_highlight()
 
     def _on_width_changed(self) -> None:
-        w = int(self.width_combo.currentData() or 680)
-        self._line_width = max(560, min(820, w))
+        w = int(self.width_combo.currentData() or READER_WIDTH_DEFAULT)
+        self._line_width = max(READER_WIDTH_MIN, min(READER_WIDTH_MAX, w))
         self.storage.set_setting("reader_width", str(self._line_width))
         self._update_text_margins()
         self._apply_highlight()

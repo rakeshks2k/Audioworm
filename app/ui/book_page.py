@@ -177,6 +177,7 @@ class BookPage(QWidget):
         # Live job snapshots survive local refreshes (dropdown switch, theme change, etc.)
         self._live_is_generating = False
         self._live_is_translating = False
+        self._live_is_audio_queued = False
         self._live_is_paused = False
         self._live_gen_tid: int | None = None
         self._live_gen_lang = ""
@@ -557,6 +558,7 @@ class BookPage(QWidget):
             self._book_id,
             is_generating=self._live_is_generating,
             is_translating=self._live_is_translating,
+            is_audio_queued=self._live_is_audio_queued,
             is_paused=self._live_is_paused,
         )
 
@@ -696,6 +698,7 @@ class BookPage(QWidget):
         playing_chapter_idx: int | None = None,
         *,
         is_translating: bool = False,
+        is_audio_queued: bool = False,
         is_playing: bool | None = None,
         loaded_book_id: str | None = None,
         loaded_translation_id: int | None = None,
@@ -726,6 +729,7 @@ class BookPage(QWidget):
             self._last_trans_pause_btn_paused = None
             self._live_is_generating = False
             self._live_is_translating = False
+            self._live_is_audio_queued = False
             self._live_is_paused = False
             self._live_gen_tid = None
             self._live_gen_lang = ""
@@ -741,6 +745,7 @@ class BookPage(QWidget):
             self.trans_hero_box.hide()
         self._live_is_generating = bool(is_generating)
         self._live_is_translating = bool(is_translating)
+        self._live_is_audio_queued = bool(is_audio_queued)
         self._live_is_paused = bool(is_paused)
         self._playing_chapter_idx = playing_chapter_idx
         if is_playing is not None:
@@ -878,9 +883,10 @@ class BookPage(QWidget):
         self.play_btn.setVisible(has_ready)
         self.play_btn.setEnabled(has_ready)
         self._refresh_play_button()
+        book_job_active = is_generating or is_translating or is_audio_queued
         can_gen_variant = (
             (not is_imported)
-            and not is_generating
+            and not book_job_active
             and (
                 (active_trans is None and ready < total_ch)
                 or (active_trans is not None and text_done == total_ch and ready < total_ch)
@@ -1089,6 +1095,7 @@ class BookPage(QWidget):
             self._live_trans_lang = t_opt.label
             self._live_trans_loading = True
             self._last_trans_progress = (0, 0)
+            self.gen_btn.hide()
             self.trans_hero_box.hide()
             self.trans_panel.show()
             self.trans_pause_btn.setEnabled(True)
@@ -1113,6 +1120,7 @@ class BookPage(QWidget):
             self._live_trans_loading = False
             self._active_chapter_idx = ev.chapter_idx
             self._active_chapter_pct = ev.chapter_pct
+            self.gen_btn.hide()
             self.trans_hero_box.hide()
             self.trans_panel.show()
             self.trans_pause_btn.setEnabled(True)
@@ -1167,6 +1175,7 @@ class BookPage(QWidget):
                 self._book_id,
                 is_generating=self._live_is_generating,
                 is_translating=still_translating,
+                is_audio_queued=self._live_is_audio_queued,
                 is_paused=is_paused,
             )
         elif ev.kind in ("translation_done", "cancelled", "error"):
@@ -1186,10 +1195,15 @@ class BookPage(QWidget):
             self.trans_variant_hint_lbl.hide()
             # Keep the user's current dropdown selection; the finished language is now
             # selectable in variant_combo without yanking them off the language they're reading.
+            # Clear queued flag only on cancel/error; on translation_done the coordinator
+            # transitions directly to audio generation (or emits idle state if none queued).
+            if ev.kind != "translation_done":
+                self._live_is_audio_queued = False
             self.load_book(
                 self._book_id,
                 is_generating=self._live_is_generating,
                 is_translating=False,
+                is_audio_queued=self._live_is_audio_queued,
                 is_paused=self._live_is_paused if self._live_is_generating else False,
             )
 
@@ -1205,6 +1219,7 @@ class BookPage(QWidget):
             )
             self._active_chapter_idx = ev.chapter_idx
             self._active_chapter_pct = ev.chapter_pct
+            self.gen_btn.hide()
             self.gen_panel.show()
             self.pause_btn.setEnabled(True)
             self.cancel_gen_btn.setEnabled(True)
@@ -1310,6 +1325,7 @@ class BookPage(QWidget):
                 self._book_id,
                 is_generating=still_gen,
                 is_translating=self._live_is_translating,
+                is_audio_queued=self._live_is_audio_queued,
                 is_paused=is_paused,
             )
         elif ev.kind in ("book_done", "cancelled", "error"):
@@ -1320,6 +1336,7 @@ class BookPage(QWidget):
             self._gen_eta_chapter = None
             self._gen_eta_valid = False
             self._live_is_generating = False
+            self._live_is_audio_queued = False
             self._live_gen_tid = None
             self._live_gen_lang = ""
             self._last_gen_status_text = ""
@@ -1329,6 +1346,7 @@ class BookPage(QWidget):
                 self._book_id,
                 is_generating=False,
                 is_translating=self._live_is_translating,
+                is_audio_queued=False,
                 is_paused=self._live_is_paused if self._live_is_translating else False,
             )
 
@@ -2041,7 +2059,12 @@ class BookPage(QWidget):
             act_export.triggered.connect(self._on_export_full)
             menu.addAction(act_export)
 
-        if not is_imported and not self._all_ready:
+        book_job_active = (
+            self._live_is_generating
+            or self._live_is_translating
+            or self._live_is_audio_queued
+        )
+        if not is_imported and not self._all_ready and not book_job_active:
             gen_label = "Finish audio" if self._has_ready else strings.ACTION_GENERATE_AUDIO
             act_gen = QAction(gen_label, menu)
             set_action_icon(
@@ -2051,6 +2074,7 @@ class BookPage(QWidget):
             menu.addAction(act_gen)
         elif (
             not is_imported
+            and not book_job_active
             and self._all_ready
             and self._selected_translation_id is not None
         ):

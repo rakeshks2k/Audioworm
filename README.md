@@ -243,7 +243,7 @@ Audioworm is a free, open-source, offline Windows desktop application. Your priv
 
 ## Get Started on Windows
 
-> **Release status:** Audioworm `1.0.0.0` (64-bit Windows MSIX) is prepared for Microsoft Store submission (**Free**). Once Store certification passes or the standalone installer is published on the [Releases page](https://github.com/rakeshks2k/Audioworm/releases), you can install it directly.
+> **Release status:** Audioworm `1.0.1.0` (64-bit Windows MSIX) is prepared for Microsoft Store submission (**Free**). Once the update publishes on the Store or the standalone installer is published on the [Releases page](https://github.com/rakeshks2k/Audioworm/releases), you can install it directly.
 
 ### What Your PC Needs
 
@@ -263,7 +263,7 @@ Audioworm is a free, open-source, offline Windows desktop application. Your priv
 - **Standalone Windows installer (`Audioworm.exe`):** Once published on the [Releases page](https://github.com/rakeshks2k/Audioworm/releases), download and double-click to install (defaults to your Windows account with no admin password required; choose **Install for all users** on a shared PC). If Windows shows *"Windows protected your PC"* because the standalone build is not yet code-signed, verify the published SHA-256 checksum, then click **More info** and **Run anyway**.
 
 <details>
-<summary><strong>Microsoft Store Package &amp; Technical Details (v1.0.0.0 x64)</strong></summary>
+<summary><strong>Microsoft Store Package &amp; Technical Details (v1.0.1.0 x64)</strong></summary>
 
 <br />
 
@@ -273,8 +273,8 @@ Audioworm is a free, open-source, offline Windows desktop application. Your priv
 | **Package Identity Name** | `65422RockyStudio.Audioworm` |
 | **Package Family Name (PFN)** | `65422RockyStudio.Audioworm_c74x6yrb5sv8y` |
 | **Category** | Books + reference > E-reader *(secondary: Utilities + tools)* |
-| **Package file** | `Audioworm_1.0.0.0_x64.msix` (`1.50 GiB` / `1,610,237,997` bytes; `~1.91 GiB` installed) |
-| **SHA-256** | `f21b0acd29f6a85f6eb1fca64799c8f69a369ed4f9d3b4ed1f0834ca2822e2c3` |
+| **Package file** | `Audioworm_1.0.1.0_x64.msix` (`1.50 GiB` / `1,611,493,218` bytes; `~1.91 GiB` installed) |
+| **SHA-256** | `5fcf2b2c07e870ddef277cd1a3f8f0a08141803f70f658b3560caf8c8e1c727e` |
 | **Target device family** | `Windows.Desktop` (`10.0.19041.0` min, `10.0.26100.0` tested) |
 | **Price &amp; AI declaration** | Free · Uses local generative AI (offline speech synthesis &amp; translation; no cloud AI) |
 | **Bundled components** | `zonos3-worker.exe` (MIT, Job Object isolated), `ZONOS3-Mini` weights &amp; 10 voices (`~1.04 GiB`), `NLLB-200-Distilled-600M` INT8 weights (`~601 MB`, `CC-BY-NC-4.0`) |

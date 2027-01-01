@@ -1322,6 +1322,21 @@ class GenerationCoordinator(QObject):
             return False
         return True if book_id is None else self._active_trans_book_id == book_id
 
+    def has_queued_audio(self, book_id: str | None = None) -> bool:
+        """Return True when audio generation is queued to start after the active translation."""
+        pending = self._pending_audio_after_trans
+        if pending is None:
+            return False
+        return True if book_id is None else str(pending.get("book_id") or "") == book_id
+
+    def is_audio_busy_or_queued(self, book_id: str | None = None) -> bool:
+        """Return True when a book is translating, generating audio, or has audio queued."""
+        return (
+            self.is_generating(book_id)
+            or self.is_translating(book_id)
+            or self.has_queued_audio(book_id)
+        )
+
     def is_busy(self, book_id: str | None = None) -> bool:
         return self.is_generating(book_id) or self.is_translating(book_id)
 
@@ -1795,27 +1810,34 @@ class GenerationCoordinator(QObject):
                 self._last_trans_event = None
                 self._cancelling_trans = False
                 pending_audio = self._pending_audio_after_trans
-                self._pending_audio_after_trans = None
+                if t_succeeded and pending_audio is not None:
+                    # Keep _pending_audio_after_trans populated until the audio job
+                    # actually starts so observers never see a false idle frame where
+                    # the Generate audio button flashes visible between jobs.
+                    try:
+                        if pending_audio.get("translation_id") is None:
+                            self.resume_book(str(pending_audio["book_id"]))
+                        else:
+                            self.start_translation_audio(
+                                str(pending_audio["book_id"]),
+                                int(pending_audio["translation_id"]),  # type: ignore[arg-type]
+                                regenerate=bool(pending_audio["regenerate"]),
+                                voice=str(pending_audio["voice"]),
+                                speed=float(pending_audio["speed"]),  # type: ignore[arg-type]
+                                device_mode=str(pending_audio["device_mode"]),
+                                accent=str(pending_audio["accent"]),
+                                accent_strength=float(pending_audio["accent_strength"]),  # type: ignore[arg-type]
+                                emotion=str(pending_audio["emotion"]),
+                                emotion_strength=float(pending_audio["emotion_strength"]),  # type: ignore[arg-type]
+                                pitch=float(pending_audio["pitch"]),  # type: ignore[arg-type]
+                                expressiveness=float(pending_audio["expressiveness"]),  # type: ignore[arg-type]
+                            )
+                    finally:
+                        self._pending_audio_after_trans = None
+                else:
+                    self._pending_audio_after_trans = None
                 if t_bid:
                     self.translation_state_changed.emit(t_bid)
-                if t_succeeded and pending_audio is not None:
-                    if pending_audio.get("translation_id") is None:
-                        self.resume_book(str(pending_audio["book_id"]))
-                    else:
-                        self.start_translation_audio(
-                            str(pending_audio["book_id"]),
-                            int(pending_audio["translation_id"]),  # type: ignore[arg-type]
-                            regenerate=bool(pending_audio["regenerate"]),
-                            voice=str(pending_audio["voice"]),
-                            speed=float(pending_audio["speed"]),  # type: ignore[arg-type]
-                            device_mode=str(pending_audio["device_mode"]),
-                            accent=str(pending_audio["accent"]),
-                            accent_strength=float(pending_audio["accent_strength"]),  # type: ignore[arg-type]
-                            emotion=str(pending_audio["emotion"]),
-                            emotion_strength=float(pending_audio["emotion_strength"]),  # type: ignore[arg-type]
-                            pitch=float(pending_audio["pitch"]),  # type: ignore[arg-type]
-                            expressiveness=float(pending_audio["expressiveness"]),  # type: ignore[arg-type]
-                        )
 
         # 2. Poll active TTS generation job
         if self._job is not None:
